@@ -1,4 +1,4 @@
-import { useColorScheme, Platform } from "react-native";
+import { useColorScheme } from "react-native";
 
 export const lightTheme = {
     background: '#ffffff', 
@@ -9,7 +9,7 @@ export const lightTheme = {
 };
 
 export const darkTheme = { 
-    backgroud: '#121212',
+    background: '#121212',
     text: '#ffffff',
     primary: '#3b82f6',
     title: 32,
