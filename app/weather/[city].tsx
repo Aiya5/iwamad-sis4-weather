@@ -40,14 +40,19 @@ export default function WeatherScreen() {
   }
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: theme.background }} 
-    contentContainerStyle={styles.container} 
-    refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={() => {refetch();}} />}>
-      <Text style={{ color: theme.text, fontSize: theme.title, fontWeight: "bold" }}>{data.city.name}</Text>
-      <Text style={{ color: theme.text, fontSize: 24, marginTop: 20 }}>Temp: {data.weather.temperature} °C</Text>
-      <Text style={{ color: theme.text, fontSize: 20, marginTop: 10 }}>Humidity: {data.weather.humidity} %</Text>
-      <Text style={{ color: theme.text, fontSize: 20, marginTop: 10 }}>Condition: {describeWeather(data.weather.weatherCode)}</Text>
-    </ScrollView>
+  <ScrollView 
+    style={{ flex: 1, backgroundColor: theme.background }} 
+    contentContainerStyle={{ padding: 20, alignItems: "center" }}
+    refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={async () => {await refetch();
+}} />}
+  >
+    <View style={{ backgroundColor: theme.card, padding: 24, borderRadius: 16, width: "100%", alignItems: "center", shadowColor: "#000", shadowOpacity: 0.1, shadowRadius: 10 }}>
+      <Text style={{ color: theme.text, fontSize: theme.title, fontWeight: "bold", marginBottom: 20 }}>{data.city.name}</Text>
+      <Text style={{ color: theme.text, fontSize: 24, marginBottom: 8 }}>Temp: {data.weather.temperature} °C</Text>
+      <Text style={{ color: theme.text, fontSize: 20, marginBottom: 8 }}>Humidity: {data.weather.humidity} %</Text>
+      <Text style={{ color: theme.text, fontSize: 20 }}>Condition: {describeWeather(data.weather.weatherCode)}</Text>
+    </View>
+  </ScrollView>
   );
 }
 
